@@ -11,7 +11,7 @@
    ────────────────────────────────────────────────────────────────────────── */
 var PROFILE = {
   linkedin: "",
-  github: "",
+  github: "https://github.com/again-this-coder",
   telegram: "https://t.me/again_this_guy",
   location: ""
 };
