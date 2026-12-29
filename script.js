@@ -10,7 +10,7 @@
      location: "City, Country"
    ────────────────────────────────────────────────────────────────────────── */
 var PROFILE = {
-  linkedin: "",
+  linkedin: "https://www.linkedin.com/in/serhii-andreshkiv-a588b921a/",
   github: "",
   telegram: "https://t.me/again_this_guy",
   location: ""
