@@ -321,3 +321,47 @@ var PROFILE = {
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start);
   else start();
 })();
+
+
+// Long technology lists show the main few items; a "+N" chip reveals the rest.
+(function () {
+  function chip(count, onClick) {
+    var b = document.createElement("button");
+    b.type = "button";
+    b.className = "more-chip";
+    b.textContent = "+" + count;
+    b.setAttribute("aria-label", "Show " + count + " more technologies");
+    b.addEventListener("click", onClick);
+    return b;
+  }
+  function start() {
+    Array.prototype.forEach.call(document.querySelectorAll("[data-collapse]"), function (el) {
+      var keep = parseInt(el.getAttribute("data-collapse"), 10);
+      if (el.tagName === "UL") {
+        var extra = Array.prototype.slice.call(el.children, keep);
+        if (extra.length < 2) return;
+        extra.forEach(function (li) { li.hidden = true; });
+        var holder = document.createElement("li");
+        holder.className = "tags__more";
+        holder.appendChild(chip(extra.length, function () {
+          extra.forEach(function (li) { li.hidden = false; });
+          holder.remove();
+          if (extra[0]) { extra[0].tabIndex = -1; extra[0].focus(); }
+        }));
+        el.appendChild(holder);
+      } else {
+        // A line of text separated by " · ": keep the label, shorten the list.
+        var label = el.querySelector(".visually-hidden");
+        var full = el.innerHTML;
+        var items = el.textContent.replace(label ? label.textContent : "", "").split(" · ");
+        if (items.length - keep < 2) return;
+        el.textContent = "";
+        if (label) el.appendChild(label);
+        el.appendChild(document.createTextNode(items.slice(0, keep).join(" · ") + " "));
+        el.appendChild(chip(items.length - keep, function () { el.innerHTML = full; }));
+      }
+    });
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start);
+  else start();
+})();
